@@ -1,4 +1,4 @@
-#include "Game.h"
+#include "game.h"
 
 float speed = 10.0f;
 float rotSpeed = 200.0f;
@@ -125,12 +125,27 @@ void Game::InitGame() {
 
 void Game::PlayerInputs()
 {
-	float cSpeed = speed * time.GetDeltaTime();
-	//Move camera
-	if (input.GetKey(KeyCode::W))
-		_camera->transform.position += cSpeed * _camera->GetCameraFront();
-	if (input.GetKey(KeyCode::S))
-		_camera->transform.position -= cSpeed * _camera->GetCameraFront();
+        float cSpeed = speed * time.GetDeltaTime();
+        
+        // Mouse lock/unlock
+        if (input.GetMouseButton(MouseButtons::LEFT_MOUSE_BUTTON))
+                input.LockMouse();
+        if (input.GetKey(KeyCode::ESCAPE))
+                input.UnlockMouse();
+
+        if (input.IsMouseLocked()) {
+                glm::vec2 mouseDelta = input.GetMouseDelta();
+                float sensitivity = 0.1f;
+                _camera->RotateYaw(mouseDelta.x * sensitivity);
+                _camera->RotatePitch(-mouseDelta.y * sensitivity);
+                _camera->UpdateRotation();
+        }
+
+        //Move camera
+        if (input.GetKey(KeyCode::W))
+                _camera->transform.position += cSpeed * _camera->GetCameraFront();
+        if (input.GetKey(KeyCode::S))
+                _camera->transform.position -= cSpeed * _camera->GetCameraFront();
 	if (input.GetKey(KeyCode::A))
 		_camera->transform.position -= cSpeed *
 			normalize(glm::cross(_camera->GetCameraFront(), _camera->GetCameraUp()));

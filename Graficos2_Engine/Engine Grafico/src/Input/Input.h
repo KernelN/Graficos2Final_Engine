@@ -144,18 +144,23 @@ class ENGINE_API Input {
     GLFWwindow* _window;
     glm::vec3 mousePosition;
     glm::vec2 mouseDelta;
+    bool _mouseLocked;
 public:
-	Input();
-	Input(GLFWwindow* window);
-	~Input();
-	void SetWindow(GLFWwindow* window);
+        Input();
+        Input(GLFWwindow* window);
+        ~Input();
+        void SetWindow(GLFWwindow* window);
 	bool GetKey(KeyCode key);
 	bool GetKeyUp(KeyCode key);
-	bool GetMouseButton(MouseButtons mb);
-	bool GetMouseButtonUp(MouseButtons mb);
-	glm::vec2 GetMousePosition2D();
-	glm::vec3 GetMousePosition3D();
-	void UnloadWindow();
+        bool GetMouseButton(MouseButtons mb);
+        bool GetMouseButtonUp(MouseButtons mb);
+        glm::vec2 GetMousePosition2D();
+        glm::vec3 GetMousePosition3D();
+        glm::vec2 GetMouseDelta();
+        void LockMouse();
+        void UnlockMouse();
+        bool IsMouseLocked();
+        void UnloadWindow();
 };
 
 #endif // !INPUT_H

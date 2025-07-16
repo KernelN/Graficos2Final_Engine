@@ -157,8 +157,7 @@ public:
         glm::vec2 GetMousePosition2D();
         glm::vec3 GetMousePosition3D();
         glm::vec2 GetMouseDelta();
-        void LockMouse();
-        void UnlockMouse();
+        void SetMouseLock(bool shouldLock);
         bool IsMouseLocked();
         void UnloadWindow();
 };

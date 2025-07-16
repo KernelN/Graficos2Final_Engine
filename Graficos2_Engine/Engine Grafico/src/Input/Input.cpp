@@ -70,21 +70,22 @@ glm::vec2 Input::GetMouseDelta() {
         return mouseDelta;
 }
 
-void Input::LockMouse() {
+void Input::SetMouseLock(bool shouldLock) {
         if (!_window) return;
-        glfwSetInputMode(_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-        _mouseLocked = true;
-        // reset positions to avoid jump
-        double xPos, yPos;
-        glfwGetCursorPos(_window, &xPos, &yPos);
-        mousePosition = glm::vec3(xPos, yPos, 0.0f);
-        mouseDelta = glm::vec2(0.0f);
-}
 
-void Input::UnlockMouse() {
-        if (!_window) return;
-        glfwSetInputMode(_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-        _mouseLocked = false;
+        if (shouldLock)
+        {
+                glfwSetInputMode(_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+                // reset positions to avoid jump
+                double xPos, yPos;
+                glfwGetCursorPos(_window, &xPos, &yPos);
+                mousePosition = glm::vec3(xPos, yPos, 0.0f);
+                mouseDelta = glm::vec2(0.0f);
+        }
+        else
+                glfwSetInputMode(_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+                
+        _mouseLocked = shouldLock;        
 }
 
 bool Input::IsMouseLocked() {

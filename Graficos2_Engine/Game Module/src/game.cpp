@@ -178,19 +178,17 @@ void Game::PlayerInputs()
     //Move Staff
     float cMoveSpeed = movementSpeed * time.GetDeltaTime();
     if (input.GetKey(KeyCode::UP))
-        _spotLight->transform.position += cMoveSpeed * glm::vec3(0.0f, 0.0f, 1.0f);
-    //_Model1Node->SetPos(_Model1Node->GetPos() + cMoveSpeed * _Model1Node->GetForwardConst()); 
+        //_spotLight->transform.position += cMoveSpeed * glm::vec3(0.0f, 0.0f, 1.0f);
+        _Model1Node->Translate(cMoveSpeed * _Model1Node->GetForwardConst()); 
     if (input.GetKey(KeyCode::DOWN))
-        _spotLight->transform.position -= cMoveSpeed * glm::vec3(0.0f, 0.0f, 1.0f);
-    //_Model1Node->SetPos(_Model1Node->GetPos() - cMoveSpeed * _Model1Node->GetForwardConst()); 
+        //_spotLight->transform.position -= cMoveSpeed * glm::vec3(0.0f, 0.0f, 1.0f);
+        _Model1Node->Translate(-cMoveSpeed * _Model1Node->GetForwardConst()); 
     if (input.GetKey(KeyCode::LEFT))
-        _spotLight->transform.position -= cMoveSpeed * glm::vec3(1.0f, 0.0f, 0.0f);
-    // _Model1Node->SetPos(_Model1Node->GetPos() -
-    // 	cMoveSpeed * glm::cross(_Model1Node->GetForwardConst(), _Model1Node->GetUpConst()));
+        //_spotLight->transform.position -= cMoveSpeed * glm::vec3(1.0f, 0.0f, 0.0f);
+        _Model1Node->Translate(-cMoveSpeed * glm::cross(_Model1Node->GetForwardConst(), _Model1Node->GetUpConst()));
     if (input.GetKey(KeyCode::RIGHT))
-        _spotLight->transform.position += cMoveSpeed * glm::vec3(1.0f, 0.0f, 0.0f);
-    // _Model1Node->SetPos(_Model1Node->GetPos() +
-    // 	cMoveSpeed * glm::cross(_Model1Node->GetForwardConst(), _Model1Node->GetUpConst()));
+        //_spotLight->transform.position += cMoveSpeed * glm::vec3(1.0f, 0.0f, 0.0f);
+        _Model1Node->Translate(cMoveSpeed * glm::cross(_Model1Node->GetForwardConst(), _Model1Node->GetUpConst()));
 }
 
 void Game::UpdateGame()

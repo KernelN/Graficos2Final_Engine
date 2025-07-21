@@ -190,6 +190,17 @@ namespace Engine
 	{
 		SetPos(glm::vec3(x, y, z));
 	}
+
+	void Entity::Translate(glm::vec3 pos)
+	{
+		SetPos(v3localPos + pos);
+	}
+
+	void Entity::Translate(float x, float y, float z)
+	{
+		Translate(glm::vec3(x, y, z));
+	}
+
 	void Entity::SetRot(glm::vec3 rot)
 	{
 		SetRotX(rot.x);

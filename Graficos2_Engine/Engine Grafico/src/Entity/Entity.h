@@ -19,6 +19,8 @@ namespace Engine
 		~Entity();
 		void SetPos(glm::vec3 pos);
 		void SetPos(float x, float y, float z);
+		void Translate(glm::vec3 pos);
+		void Translate(float x, float y, float z);
 		void SetRot(glm::vec3 rot);
 		void SetRotRadians(glm::vec3 rot);
 		void SetRot(float x, float y, float z);

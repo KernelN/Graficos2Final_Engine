@@ -179,16 +179,20 @@ void Game::PlayerInputs()
     float cMoveSpeed = movementSpeed * time.GetDeltaTime();
     if (input.GetKey(KeyCode::UP))
         //_spotLight->transform.position += cMoveSpeed * glm::vec3(0.0f, 0.0f, 1.0f);
-        _Model1Node->Translate(cMoveSpeed * _Model1Node->GetForwardConst()); 
+        _Model1Node->Translate(cMoveSpeed * _Model1Node->GetForwardConst());
     if (input.GetKey(KeyCode::DOWN))
         //_spotLight->transform.position -= cMoveSpeed * glm::vec3(0.0f, 0.0f, 1.0f);
-        _Model1Node->Translate(-cMoveSpeed * _Model1Node->GetForwardConst()); 
+        _Model1Node->Translate(-cMoveSpeed * _Model1Node->GetForwardConst());
     if (input.GetKey(KeyCode::LEFT))
         //_spotLight->transform.position -= cMoveSpeed * glm::vec3(1.0f, 0.0f, 0.0f);
         _Model1Node->Translate(-cMoveSpeed * glm::cross(_Model1Node->GetForwardConst(), _Model1Node->GetUpConst()));
     if (input.GetKey(KeyCode::RIGHT))
         //_spotLight->transform.position += cMoveSpeed * glm::vec3(1.0f, 0.0f, 0.0f);
         _Model1Node->Translate(cMoveSpeed * glm::cross(_Model1Node->GetForwardConst(), _Model1Node->GetUpConst()));
+    if (input.GetKey(KeyCode::Q))
+        _Model1Node->Rotate(0.0f, glm::radians(cRotSpeed), 0.0f);
+    if (input.GetKey(KeyCode::E))
+        _Model1Node->Rotate(0.0f, glm::radians(-cRotSpeed), 0.0f);
 }
 
 void Game::UpdateGame()

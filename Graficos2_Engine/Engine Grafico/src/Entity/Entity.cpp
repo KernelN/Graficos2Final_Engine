@@ -196,13 +196,13 @@ namespace Engine
 		SetPos(v3localPos + pos);
 	}
 
-	void Entity::Translate(float x, float y, float z)
-	{
-		Translate(glm::vec3(x, y, z));
-	}
+        void Entity::Translate(float x, float y, float z)
+        {
+                Translate(glm::vec3(x, y, z));
+        }
 
-	void Entity::SetRot(glm::vec3 rot)
-	{
+        void Entity::SetRot(glm::vec3 rot)
+        {
 		SetRotX(rot.x);
 		SetRotY(rot.y);
 		SetRotZ(rot.z);
@@ -217,15 +217,23 @@ namespace Engine
 	}
 	void Entity::SetRot(float x, float y, float z)
 	{
-		SetRotX(x);
-		SetRotY(y);
-		SetRotZ(z);
-		UpdateModelMatrix();
-	}
-	void Entity::SetRotX(float x)
-	{
-		v3localRot.x = x;
-		glm::vec3 axis;
+                SetRotX(x);
+                SetRotY(y);
+                SetRotZ(z);
+                UpdateModelMatrix();
+        }
+        void Entity::Rotate(glm::vec3 rot)
+        {
+                SetRot(v3localRot + rot);
+        }
+        void Entity::Rotate(float x, float y, float z)
+        {
+                Rotate(glm::vec3(x, y, z));
+        }
+        void Entity::SetRotX(float x)
+        {
+                v3localRot.x = x;
+                glm::vec3 axis;
 
 		axis[1] = axis[2] = 0.0f;
 		axis[0] = 1.0f;
@@ -252,20 +260,28 @@ namespace Engine
 
 		localRotateZ = glm::rotate(glm::mat4(1.0f), z, axis);
 	}
-	void Entity::SetScale(glm::vec3 localScale)
-	{
-		v3localScale = localScale;
-		this->localScale = glm::scale(glm::mat4(1.0f), v3localScale);
-		UpdateModelMatrix();
-	}
-	void Entity::SetScale(float x, float y, float z)
-	{
-		SetScale(glm::vec3(x, y, z));
-	}
-	void Entity::SetColor(glm::vec3 color)
-	{
-		this->color = color;
-	}
+        void Entity::SetScale(glm::vec3 localScale)
+        {
+                v3localScale = localScale;
+                this->localScale = glm::scale(glm::mat4(1.0f), v3localScale);
+                UpdateModelMatrix();
+        }
+        void Entity::SetScale(float x, float y, float z)
+        {
+                SetScale(glm::vec3(x, y, z));
+        }
+        void Entity::Scale(glm::vec3 localScale)
+        {
+                SetScale(v3localScale + localScale);
+        }
+        void Entity::Scale(float x, float y, float z)
+        {
+                Scale(glm::vec3(x, y, z));
+        }
+        void Entity::SetColor(glm::vec3 color)
+        {
+                this->color = color;
+        }
 	void Entity::SetColor(float r, float g, float b)
 	{
 		color = glm::vec3(r, g, b);
